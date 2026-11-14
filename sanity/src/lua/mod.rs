@@ -102,7 +102,7 @@ fn try_new_shebang() -> eyre::Result<Shebang> {
         global_context: HashMap::new(),
     });
 
-    for fun in fns::all() {
+    for fun in fns::ALL {
         let name = fun.name();
 
         let cls = move |lua: &Lua, args| match fun.call(lua, args) {
@@ -137,7 +137,7 @@ fn write_lualib_inner() -> eyre::Result<()> {
 
     writeln!(file, "---@meta")?;
 
-    for fun in fns::all() {
+    for fun in fns::ALL {
         writeln!(file)?;
 
         for line in fun.docs() {

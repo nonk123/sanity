@@ -12,15 +12,8 @@ use crate::{
     paths,
 };
 
-pub fn all() -> Vec<Box<dyn LuaFn + Send>> {
-    vec![
-        Box::new(render),
-        Box::new(json),
-        Box::new(read),
-        Box::new(lastmod),
-        Box::new(inject),
-    ]
-}
+pub const ALL: &[&(dyn LuaFn + Send + Sync + 'static)] =
+    &[&render, &json, &read, &lastmod, &inject];
 
 /// Queues a template to be rendered into dist.
 #[luafn]
